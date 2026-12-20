@@ -247,3 +247,19 @@ h1 .ch,h2 .ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(
   h1 .ch,h2 .ch{opacity:1;transform:none;animation:none}
   body{animation:none}
 }
+
+/* treatment cards: image header + zoom-in hover */
+.tr .tr-card{padding:0;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .45s cubic-bezier(.25,.75,.2,1),box-shadow .45s}
+.tr .tr-card:hover,.tr .tr-card:focus-within{transform:translateY(-6px) scale(1.02);
+  box-shadow:0 34px 60px -28px rgba(40,49,31,.5)}
+.tr-img{overflow:hidden;aspect-ratio:16/10;background:linear-gradient(160deg,#dfe6cd,#cdd9b4)}
+.tr-img img{width:100%;height:100%;object-fit:cover;display:block;
+  transform:scale(1.01);transition:transform .7s cubic-bezier(.25,.75,.2,1)}
+.tr .tr-card:hover .tr-img img,.tr .tr-card:focus-within .tr-img img{transform:scale(1.14)}
+.tr-body{padding:20px 24px 24px}
+@media (prefers-reduced-motion:reduce){
+  .tr .tr-card,.tr-img img{transition:none}
+  .tr .tr-card:hover{transform:none}
+  .tr .tr-card:hover .tr-img img{transform:scale(1.01)}
+}
